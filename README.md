@@ -15,6 +15,24 @@ and a short simulated run. The same report is written to a log file.
 > simulator; integration with real SystemC/C++ models and validation tests
 > would be added as those models are delivered.
 
+## Note on commercial tooling
+
+For larger, production chip programs, companies may evaluate commercial
+virtual-platform and EDA tools from vendors such as Synopsys (Virtualizer),
+Cadence, Siemens EDA, and Mirabilis Design. Depending on the product and
+license, these tools may provide graphical platform-assembly workflows,
+reusable models or IP, centralized configuration and override management,
+and simulation, regression, and CI/CD integrations. Such capabilities can
+make settings easier to discover and maintain as the number of chip variants
+grows, compared with managing overrides manually across many source files.
+
+Intel Quartus and AMD Vivado are examples of integrated FPGA design suites;
+they serve a different, though related, design workflow and are not direct
+equivalents to virtual-platform configuration tools. Commercial products
+differ in scope and features, so teams should evaluate them against their
+own workflows and requirements. This repository is a lightweight
+demonstration framework, not a replacement for those tools.
+
 > **Note:** All chip specifications in this demo are illustrative sample
 > values. They are not verified specifications for real hardware.
 
