@@ -1,0 +1,312 @@
+# Chip Subsystem Configuration Simulator
+
+This is a small C++17 project that keeps multiple chip variants and their
+subsystem configuration profiles together in one source tree. It prints a
+runtime status snapshot, detailed hardware profiles for CHIP1 through CHIP12,
+and a short simulated run. The same report is written to a log file.
+
+> **Framework intent:** This project is intended to provide a shared
+> configuration and validation framework for generic SystemC or C++ chip
+> subsystem models. Model owners can supply and maintain their models, while
+> chip-specific profiles in this repository configure and exercise those
+> models across multiple chip variants. The goal is to support early
+> configuration, tuning, and validation before the final chip implementation
+> is available. This repository currently contains a demo configuration
+> simulator; integration with real SystemC/C++ models and validation tests
+> would be added as those models are delivered.
+
+> **Note:** All chip specifications in this demo are illustrative sample
+> values. They are not verified specifications for real hardware.
+
+## Project layout
+
+```text
+.
+|-- Audio/Audio_config.cpp
+|-- Camera/Camera_config.cpp
+|-- CPU/CPU_config.cpp
+|-- DDR/DDR_config.cpp
+|-- DSP/DSP_config.cpp
+|-- GPU/GPU_config.cpp
+|-- NSP/NSP_config.cpp
+|-- PCIE/PCIE_config.cpp
+|-- Video/Video_config.cpp
+|-- Log/                         # Created when the simulator runs
+|-- build/                       # Created by make
+|-- main.cpp                     # Report generation and simulation
+|-- subsystem_configs.hpp        # Subsystem configuration declarations
+|-- Makefile
+└-- README.md
+```
+
+Each subsystem or hardware block has its own source file. Chip variants that
+share settings use combined conditions (for example,
+`CHIP1 || CHIP4 || CHIP8`) in those files. This keeps the variants in one
+project and helps avoid maintaining separate repositories with diverging
+overrides.
+
+## Build and run
+
+Requirements: a C++17 compiler and `make`.
+
+```sh
+make          # Build build/chip_simulator
+make run      # Build if needed, then report all twelve chip profiles
+make run CHIP=CHIP4  # Report only CHIP4
+make clean    # Remove the generated binary
+```
+
+You can also select a profile by running the executable directly:
+
+```sh
+./build/chip_simulator CHIP4
+```
+
+Only `CHIP1` through `CHIP12` are accepted. If no chip is selected, all twelve
+profiles are included in the report. The runtime status snapshot and simulation
+trace are still printed in either mode.
+
+The Makefile uses `c++` by default, with `-std=c++17 -Wall -Wextra -pedantic`.
+You can override the compiler or flags, for example:
+
+```sh
+make CXX=clang++ CXXFLAGS="-std=c++17 -Wall -Wextra -pedantic"
+```
+
+On each run, the simulator creates `Log/` if necessary and writes the report
+to a new timestamped file such as
+`Log/subsystem_simulation_20261205_140000_123.log`. Existing logs are
+preserved. The report is sent to both the terminal and the new log file. The
+binary is written to `build/chip_simulator`.
+
+## Report contents
+
+The generated report contains:
+
+1. A runtime status snapshot for CPU, DDR, Camera, Video, GPU, PCIE, NSP,
+   Audio, and DSP.
+2. Detailed subsystem settings for all twelve chip profiles, including
+   dependencies and feature/tuning options.
+3. Three simulation cycles showing whether each subsystem operates normally,
+   runs with load protection, processes at high load, or is skipped.
+
+The runtime status snapshot and the chip capability profiles are separate:
+the initial enabled/disabled states are demo runtime settings, while each
+profile describes illustrative hardware capabilities.
+
+### Runtime status snapshot
+
+| Subsystem | Enabled | Mode | Load |
+|---|---:|---|---:|
+| CPU | Yes | Performance | 72% |
+| DDR | Yes | Balanced | 68% |
+| Camera | Yes | Balanced | 38% |
+| Video | Yes | Performance | 84% |
+| GPU | Yes | Performance | 91% |
+| PCIE | Yes | Balanced | 42% |
+| NSP | No | Power-saving | 0% |
+| Audio | Yes | Power-saving | 24% |
+| DSP | Yes | Balanced | 56% |
+
+Load labels are assigned as follows: high at 80% or above, medium at 50-79%,
+and low below 50%. An enabled subsystem at 90% load or above gets a load
+warning. During simulation, the 90% protection check is evaluated before the
+75% high-load check.
+
+## Chip profile groups
+
+Each group below shares the same settings in the subsystem source files.
+The report prints each chip name separately.
+
+### CHIP1, CHIP4, CHIP8
+
+- **CPU:** ARMv8-A, 64-bit, 4 cores (2 performance + 2 efficiency), maximum
+  2.4 GHz, L1/L2/L3 cache of 512 KB / 2 MB / 8 MB, LPDDR4X at 3200 MT/s,
+  performance power profile. Turbo boost is adaptive, virtualization is
+  disabled, and the thermal policy is balanced. Dependencies: platform clock,
+  power, and memory services.
+- **DDR:** LPDDR4X, 64-bit bus (4 x 16-bit channels), 3200 MT/s, up to 4 GB,
+  25.6 GB/s peak bandwidth, ECC disabled, boot-time training, balanced power
+  policy. Dependencies: CPU and system memory fabric.
+- **Camera:** 12 MP, maximum 30 FPS, 10-bit pixels, 2-lane MIPI CSI-2, 64 MB
+  image buffer, electronic stabilization. HDR is enabled, autofocus uses
+  contrast detection, and the privacy indicator is enabled. Dependencies: CPU
+  and GPU.
+- **Video:** 64-bit data path, H.264 encode/decode, up to 1920x1080 at 30 FPS,
+  one encoder instance, 8 GB/s memory bandwidth, secure decode disabled. HDR
+  processing and protected playback are disabled; one parallel stream is
+  configured. Dependencies: CPU, GPU, and Camera.
+- **GPU:** 256 shader cores, 32-bit and 16-bit floating-point arithmetic,
+  maximum 700 MHz, 4 GB shared-memory budget, Vulkan 1.1, balanced power
+  profile. One async compute queue is configured, with coarse-grained
+  preemption and standard thermal throttling. Dependencies: CPU and system
+  memory.
+- **PCIE:** PCIe 3.0 x4, approximately 4 GB/s one-way bandwidth, one root port,
+  128-byte maximum payload, L1 ASPM supported, AER enabled and SR-IOV disabled.
+  Dependencies: CPU and DDR.
+- **NSP:** 4 TOPS, INT8 data, 256 MAC units, 2 MB local SRAM, quantized neural
+  networks, low-power profile. Sparsity acceleration is disabled; one
+  inference queue and model signature checking are enabled. Dependencies: CPU,
+  DSP, and system memory.
+- **Audio:** 2 input / 2 output channels, 24-bit PCM at 48 kHz, I2S and PDM,
+  noise reduction and low-power wake word enabled. Echo cancellation is
+  enabled, beamforming is disabled, and routing is standard stereo.
+  Dependencies: CPU and DSP.
+- **DSP:** 32-bit fixed-point / 32-bit floating-point, maximum 600 MHz, 4
+  vector lanes, 512 KB local memory, standard firmware, balanced power
+  profile. Vector instructions, two DMA channels, and normal real-time
+  priority are configured. Dependencies: CPU and system memory.
+
+### CHIP2, CHIP5, CHIP9
+
+- **CPU:** ARMv9-A, 64-bit, 8 cores (4 performance + 4 efficiency), maximum
+  2.8 GHz, L1/L2/L3 cache of 1 MB / 4 MB / 16 MB, LPDDR5 at 5500 MT/s,
+  balanced power profile. Turbo boost is adaptive, virtualization is enabled,
+  and the thermal policy is balanced. Dependencies: platform clock, power,
+  and memory services.
+- **DDR:** LPDDR5, 128-bit bus (8 x 16-bit channels), 5500 MT/s, up to 16 GB,
+  88 GB/s peak bandwidth, inline error checking, boot-time training with stored
+  calibration, balanced power with self-refresh. Dependencies: CPU and system
+  memory fabric.
+- **Camera:** 48 MP, maximum 60 FPS, 12-bit pixels, 4-lane MIPI CSI-2, 128 MB
+  image buffer, optical and electronic stabilization. HDR and the privacy
+  indicator are enabled; autofocus is hybrid. Dependencies: CPU and GPU.
+- **Video:** 128-bit data path, H.264 and HEVC encode/decode, up to 3840x2160
+  at 60 FPS, two encoder instances, 20 GB/s memory bandwidth, secure decode
+  enabled. HDR processing and protected playback are enabled, with two
+  parallel streams. Dependencies: CPU, GPU, and Camera.
+- **GPU:** 512 shader cores, 32-bit and 16-bit floating-point arithmetic,
+  maximum 950 MHz, 8 GB shared-memory budget, Vulkan 1.3, ray tracing
+  supported, performance power profile. Two async compute queues, fine-grained
+  preemption, and standard thermal throttling are configured. Dependencies:
+  CPU and system memory.
+- **PCIE:** PCIe 4.0 x8, approximately 16 GB/s one-way bandwidth, one root
+  port, 256-byte maximum payload, L1 ASPM, AER and SR-IOV supported, hot-plug
+  enabled. Dependencies: CPU and DDR.
+- **NSP:** 12 TOPS, INT8 / FP16 data, 768 MAC units, 8 MB local SRAM,
+  quantized and mixed-precision networks, performance power profile. Sparsity
+  acceleration and model signature checking are enabled, with two concurrent
+  inference queues. Dependencies: CPU, DSP, and system memory.
+- **Audio:** 8 input / 8 output channels, 32-bit PCM at 96 kHz, I2S/PDM/TDM,
+  multi-microphone noise reduction and spatial audio enabled. Echo
+  cancellation and spatial routing are enabled; beamforming is supported.
+  Dependencies: CPU and DSP.
+- **DSP:** 64-bit fixed-point / 32-bit floating-point, maximum 900 MHz, 8
+  vector lanes, 2 MB local memory, optimized firmware, performance power
+  profile. Vector and saturating-math extensions, four DMA channels, and
+  normal real-time priority are configured. Dependencies: CPU and system
+  memory.
+
+### CHIP3, CHIP6, CHIP10
+
+- **CPU:** ARMv9-A, 64-bit, 12 cores (8 performance + 4 efficiency), maximum
+  3.2 GHz, L1/L2/L3 cache of 1.5 MB / 6 MB / 24 MB, LPDDR5X at 7500 MT/s,
+  high-performance power profile. Turbo boost and virtualization are enabled;
+  thermal policy is performance-first. Dependencies: platform clock, power,
+  and memory services.
+- **DDR:** LPDDR5X, 128-bit bus (8 x 16-bit channels), 7500 MT/s, up to 32 GB,
+  120 GB/s peak bandwidth, inline error correction, boot/resume recalibration,
+  performance power with adaptive self-refresh. Dependencies: CPU and system
+  memory fabric.
+- **Camera:** 108 MP, maximum 120 FPS, 14-bit pixels, 4-lane MIPI CSI-2, 256
+  MB image buffer, optical and electronic stabilization. Multi-frame HDR,
+  phase-detection autofocus, and the privacy indicator are enabled.
+  Dependencies: CPU and GPU.
+- **Video:** 256-bit data path, H.264/HEVC/AV1 encode/decode, up to 7680x4320
+  at 30 FPS, four encoder instances, 32 GB/s memory bandwidth, secure decode
+  enabled. HDR and protected playback are enabled, with four parallel streams.
+  Dependencies: CPU, GPU, and Camera.
+- **GPU:** 1024 shader cores, 32-bit and 16-bit floating-point plus 8-bit
+  integer arithmetic, maximum 1100 MHz, 16 GB shared-memory budget, Vulkan
+  1.3, ray tracing supported, high-performance power profile. Four async
+  compute queues, fine-grained preemption, and adaptive thermal throttling are
+  configured. Dependencies: CPU and system memory.
+- **PCIE:** PCIe 5.0 x16, approximately 64 GB/s one-way bandwidth, two root
+  ports, 512-byte maximum payload, configurable ASPM, AER and SR-IOV supported,
+  hot-plug enabled. Dependencies: CPU and DDR.
+- **NSP:** 24 TOPS, INT8 / FP16 / BF16 data, 1536 MAC units, 16 MB local SRAM,
+  quantized and mixed-precision networks, high-performance power profile.
+  Sparsity acceleration and model signature checking are enabled, with four
+  concurrent inference queues. Dependencies: CPU, DSP, and system memory.
+- **Audio:** 16 input / 16 output channels, 32-bit PCM at 192 kHz, I2S/PDM/TDM,
+  multi-microphone noise reduction and spatial audio enabled. Echo cancellation,
+  multi-microphone beamforming, and spatial output routing are enabled.
+  Dependencies: CPU and DSP.
+- **DSP:** 64-bit fixed-point / 64-bit floating-point, maximum 1200 MHz, 16
+  vector lanes, 4 MB local memory, high-throughput firmware, high-performance
+  power profile. Vector and complex-math extensions, eight DMA channels, and
+  high real-time priority are configured. Dependencies: CPU and system
+  memory.
+
+### CHIP7, CHIP11, CHIP12
+
+- **CPU:** ARMv8-A, 64-bit, 6 cores (2 performance + 4 efficiency), maximum
+  2.0 GHz, L1/L2/L3 cache of 768 KB / 3 MB / 12 MB, LPDDR4X at 4266 MT/s,
+  low-power profile. Turbo boost is disabled, virtualization is enabled, and
+  thermal policy is quiet. Dependencies: platform clock, power, and memory
+  services.
+- **DDR:** LPDDR4X, 64-bit bus (4 x 16-bit channels), 4266 MT/s, up to 8 GB,
+  34.1 GB/s peak bandwidth, ECC disabled, boot-time training, low-power policy
+  with deep self-refresh. Dependencies: CPU and system memory fabric.
+- **Camera:** 16 MP, maximum 30 FPS, 10-bit pixels, 2-lane MIPI CSI-2, 32 MB
+  image buffer, electronic stabilization. Power-saving HDR, contrast-detection
+  autofocus, and the privacy indicator are configured. Dependencies: CPU and
+  GPU.
+- **Video:** 64-bit data path, H.264 encode/decode, up to 1920x1080 at 60 FPS,
+  one encoder instance, 10 GB/s memory bandwidth, secure decode enabled. HDR
+  processing is disabled; protected playback is enabled with one parallel
+  stream. Dependencies: CPU, GPU, and Camera.
+- **GPU:** 384 shader cores, 32-bit and 16-bit floating-point arithmetic,
+  maximum 650 MHz, 6 GB shared-memory budget, Vulkan 1.2, low-power profile.
+  One async compute queue, coarse-grained preemption, and power-saving thermal
+  throttling are configured. Dependencies: CPU and system memory.
+- **PCIE:** PCIe 3.0 x2, approximately 2 GB/s one-way bandwidth, one root port,
+  128-byte maximum payload, L1.2 ASPM low-power state, AER enabled and SR-IOV
+  disabled. Dependencies: CPU and DDR.
+- **NSP:** 8 TOPS, INT8 data, 512 MAC units, 4 MB local SRAM, quantized neural
+  networks, low-power profile. Sparsity acceleration is disabled; one
+  inference queue and model signature checking are enabled. Dependencies: CPU,
+  DSP, and system memory.
+- **Audio:** 4 input / 4 output channels, 24-bit PCM at 48 kHz, I2S and PDM,
+  noise reduction and low-power wake word enabled. Echo cancellation is
+  enabled, beamforming is disabled, and routing is low-power stereo.
+  Dependencies: CPU and DSP.
+- **DSP:** 32-bit fixed-point / 32-bit floating-point, maximum 700 MHz, 4
+  vector lanes, 1 MB local memory, low-latency firmware, low-power profile.
+  Saturating-math extensions, two DMA channels, and power-saving real-time
+  priority are configured. Dependencies: CPU and system memory.
+
+## Source responsibilities
+
+- `main.cpp` owns the runtime status snapshot, profile iteration, report
+  formatting, log-file creation, and three-cycle simulation.
+- `DDR/DDR_config.cpp` and `PCIE/PCIE_config.cpp` provide chip-specific memory
+  controller and PCI Express link profiles.
+- `subsystem_configs.hpp` declares the configuration functions shared by the
+  entry point and subsystem sources.
+- Each `<Subsystem>/<Subsystem>_config.cpp` contains the CHIP1-CHIP12
+  conditional profiles and returns the formatted configuration text for that
+  subsystem.
+- `Makefile` compiles `main.cpp` and all subsystem `.cpp` files into one
+  executable.
+
+## Adding or changing a chip profile
+
+1. Decide which existing profile group the chip should share, or define a new
+   profile.
+2. Update the matching chip-name conditions in all nine block source files so
+   the profile remains consistent across CPU, DDR, Camera, Video, GPU, PCIE,
+   NSP, Audio, and DSP.
+3. Keep dependencies and feature/tuning options aligned with the hardware
+   configuration.
+4. If adding a chip number beyond CHIP12, update the profile loop in
+   `main.cpp`.
+5. Build and verify the report:
+
+   ```sh
+   make clean
+   make run
+   ```
+
+Unknown chip names currently return a subsystem-specific "no configuration
+found" message.
