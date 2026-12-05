@@ -64,7 +64,7 @@ for commercial virtual-platform or EDA tools.
 
 ## Example: Synopsys Virtualizer
 
-[Synopsys Virtualizer](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html)
+[Synopsys Virtualizer](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html#virtualnativeexecution)
 is an example of a commercial virtual prototyping platform. It can provide a
 richer development experience through a broad model ecosystem and established
 workflows for processor, peripheral, and system integration.
@@ -77,7 +77,7 @@ workflows for processor, peripheral, and system integration.
   rebuilding a platform independently for every variant.
 - **CI/CD regression:** Virtual platforms can connect to automated regression
   workflows and tools such as GitLab, Jenkins, Docker, and Kubernetes.
-- **White-paper references:** Review the [Virtualizer overview](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html)
+- **White-paper references:** Review the [Virtualizer overview and native execution](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html#virtualnativeexecution)
   and the Synopsys technical resources for model libraries, architecture
   support, cloud scalability, and CI/CD integration examples.
 
