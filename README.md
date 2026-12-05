@@ -116,6 +116,66 @@ workflows for processor, peripheral, and system integration.
 
 ![Synopsys Virtualizer CI/CD regression features](docs/images/synopsys-virtualizer-ci-cd-regression.png)
 
+## Performance Modelling: Synopsys Platform Architect
+
+The Synopsys Platform Architect approach helps execution and enablement teams
+replace fragmented manual feedback loops with a clear, repeatable way to
+model, run, analyze, and communicate SoC performance. It improves understanding
+of models and system behavior while giving stakeholders a consistent view of
+performance evidence.
+
+- **Synopsys framework:** Platform Architect provides a structured environment
+  for assembling performance models, running workloads, comparing
+  configurations, and presenting results. This reduces avoidable process
+  complexity and makes architectural trade-offs easier to understand.
+- **Customer and stakeholder transparency:** Semiconductor customers can
+  review documented performance metrics, workload coverage, requirements, and
+  agreed scenarios before ASIC implementation proceeds toward tapeout.
+- **Early decision support:** Performance results can serve as a constructive
+  go/no-go review mechanism for project stakeholders and chip customers. Early
+  visibility helps identify risks and guide architectural changes before costly
+  implementation stages.
+- **Customer-visible workload execution:** Customers and project teams can run
+  approved workloads or upload their own representative workloads to check
+  metrics, validate assumptions, and compare configurations.
+- **Architecture dashboards:** Dashboards can present SoC and model details,
+  scenario results, requirements status, sensitivity analysis, and summary
+  metrics in a form that is useful to architects, managers, customers, and
+  enablement teams.
+- **Fast configuration exploration:** Teams can duplicate an existing
+  configuration, adjust parameters, and rerun selected workloads without
+  starting a long feedback or approval cycle.
+- **Controlled collaboration:** Role-based access and shared dashboards help
+  project stakeholders, SoC architects, and enablement teams collaborate around
+  the same performance data while protecting confidential workloads.
+- **Performance Modeling PDK:** In the same way that a process PDK supports
+  physical design, a performance-modeling PDK can collect requirements, KPIs,
+  supported workloads, executable models, scripts, data, and validated starting
+  configurations for repeatable exploration.
+- **Repeatable enablement:** Packaged models and dashboards reduce the effort
+  needed for teams to understand, reproduce, and extend performance analysis.
+  This supports onboarding, internal learning, execution engineering, and
+  customer enablement.
+
+The following examples show scenario management, model parameterization,
+architectural exploration, PDK-style packaging, dashboards, workload execution,
+performance sensitivity, and stakeholder collaboration.
+
+1. ![Platform Architect performance modelling 1](docs/images/Platform_Architect_Performance_Modelling_01.png)
+2. ![Platform Architect performance modelling 2](docs/images/Platform_Architect_Performance_Modelling_02.png)
+3. ![Platform Architect performance modelling 3](docs/images/Platform_Architect_Performance_Modelling_03.png)
+4. ![Platform Architect performance modelling 4](docs/images/Platform_Architect_Performance_Modelling_04.png)
+5. ![Platform Architect performance modelling 5](docs/images/Platform_Architect_Performance_Modelling_05.png)
+6. ![Platform Architect performance modelling 6](docs/images/Platform_Architect_Performance_Modelling_06.png)
+7. ![Platform Architect performance modelling 7](docs/images/Platform_Architect_Performance_Modelling_07.png)
+8. ![Platform Architect performance modelling 8](docs/images/Platform_Architect_Performance_Modelling_08.png)
+9. ![Platform Architect performance modelling 9](docs/images/Platform_Architect_Performance_Modelling_09.png)
+10. ![Platform Architect performance modelling 10](docs/images/Platform_Architect_Performance_Modelling_10.png)
+11. ![Platform Architect performance modelling 11](docs/images/Platform_Architect_Performance_Modelling_11.png)
+12. ![Platform Architect performance modelling 12](docs/images/Platform_Architect_Performance_Modelling_12.png)
+13. ![Platform Architect performance modelling 13](docs/images/Platform_Architect_Performance_Modelling_13.png)
+14. ![Platform Architect performance modelling 14](docs/images/Platform_Architect_Performance_Modelling_14.png)
+
 ## Example: Mirabilis VisualSim Architect
 
 Mirabilis VisualSim Architect is another example of a graphical modeling
