@@ -157,24 +157,38 @@ performance evidence.
   This supports onboarding, internal learning, execution engineering, and
   customer enablement.
 
-The following examples show scenario management, model parameterization,
-architectural exploration, PDK-style packaging, dashboards, workload execution,
-performance sensitivity, and stakeholder collaboration.
+### Importance of Performance Modelling and Chip Impact
 
-1. ![Platform Architect performance modelling 1](docs/images/Platform_Architect_Performance_Modelling_01.png)
-2. ![Platform Architect performance modelling 2](docs/images/Platform_Architect_Performance_Modelling_02.png)
-3. ![Platform Architect performance modelling 3](docs/images/Platform_Architect_Performance_Modelling_03.png)
-4. ![Platform Architect performance modelling 4](docs/images/Platform_Architect_Performance_Modelling_04.png)
-5. ![Platform Architect performance modelling 5](docs/images/Platform_Architect_Performance_Modelling_05.png)
-6. ![Platform Architect performance modelling 6](docs/images/Platform_Architect_Performance_Modelling_06.png)
-7. ![Platform Architect performance modelling 7](docs/images/Platform_Architect_Performance_Modelling_07.png)
-8. ![Platform Architect performance modelling 8](docs/images/Platform_Architect_Performance_Modelling_08.png)
-9. ![Platform Architect performance modelling 9](docs/images/Platform_Architect_Performance_Modelling_09.png)
-10. ![Platform Architect performance modelling 10](docs/images/Platform_Architect_Performance_Modelling_10.png)
-11. ![Platform Architect performance modelling 11](docs/images/Platform_Architect_Performance_Modelling_11.png)
-12. ![Platform Architect performance modelling 12](docs/images/Platform_Architect_Performance_Modelling_12.png)
-13. ![Platform Architect performance modelling 13](docs/images/Platform_Architect_Performance_Modelling_13.png)
-14. ![Platform Architect performance modelling 14](docs/images/Platform_Architect_Performance_Modelling_14.png)
+These examples show how performance modelling connects product requirements,
+architecture decisions, implementation choices, and final chip outcomes.
+
+1. ![Platform Architect performance modelling impact 14](docs/images/Platform_Architect_Performance_Modelling_14.png)
+2. ![Platform Architect performance modelling impact 13](docs/images/Platform_Architect_Performance_Modelling_13.png)
+3. ![Platform Architect performance modelling impact 12](docs/images/Platform_Architect_Performance_Modelling_12.png)
+
+### Workloads and Performance Metrics
+
+These examples show scenario setup, model parameterization, workload execution,
+configuration exploration, and the resulting performance and sensitivity metrics.
+
+1. ![Platform Architect workload metrics 7](docs/images/Platform_Architect_Performance_Modelling_07.png)
+2. ![Platform Architect workload metrics 4](docs/images/Platform_Architect_Performance_Modelling_04.png)
+3. ![Platform Architect workload metrics 5](docs/images/Platform_Architect_Performance_Modelling_05.png)
+4. ![Platform Architect workload metrics 6](docs/images/Platform_Architect_Performance_Modelling_06.png)
+5. ![Platform Architect workload metrics 3](docs/images/Platform_Architect_Performance_Modelling_03.png)
+6. ![Platform Architect workload metrics 2](docs/images/Platform_Architect_Performance_Modelling_02.png)
+7. ![Platform Architect workload metrics 1](docs/images/Platform_Architect_Performance_Modelling_01.png)
+8. ![Platform Architect workload metrics 8](docs/images/Platform_Architect_Performance_Modelling_08.png)
+
+### Dashboards, Transparency, and Stakeholder Collaboration
+
+These dashboards provide a transparent view of SoC metrics, configuration
+status, sensitivity analysis, requirements coverage, and stakeholder
+collaboration.
+
+1. ![Platform Architect transparent dashboard 9](docs/images/Platform_Architect_Performance_Modelling_09.png)
+2. ![Platform Architect transparent dashboard 10](docs/images/Platform_Architect_Performance_Modelling_10.png)
+3. ![Platform Architect transparent dashboard 11](docs/images/Platform_Architect_Performance_Modelling_11.png)
 
 ## Example: Mirabilis VisualSim Architect
 
