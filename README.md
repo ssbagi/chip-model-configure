@@ -21,6 +21,11 @@ For larger, production chip programs, companies may evaluate commercial
 virtual-platform and EDA tools. Product availability and features vary by
 vendor and license.
 
+- **Open-source alternative:** Companies may also evaluate gem5, an open-source
+  system architecture and full-system simulator, for processor and system
+  modeling. gem5 may be combined with custom or in-house infrastructure when
+  commercial platform features, GUI workflows, or vendor support are not
+  required.
 - **Example vendors:** Synopsys (Virtualizer), Cadence, Siemens EDA, and
   Mirabilis Design.
 - **Graphical workflows:** Tools may provide graphical platform assembly,
