@@ -87,6 +87,10 @@ workflows for processor, peripheral, and system integration.
   - [Platform Architect overview](https://www.synopsys.com/verification/virtual-prototyping/platform-architect.html)
   - [Platform Architect model library](https://www.synopsys.com/verification/virtual-prototyping/platform-architect-models.html)
 
+![Synopsys Virtualizer TLM model library and ecosystem](docs/images/synopsys-virtualizer-model-library.png)
+
+![Synopsys Virtualizer native execution features](docs/images/synopsys-virtualizer-native-execution.png)
+
 ![Synopsys Virtualizer CI/CD regression features](docs/images/synopsys-virtualizer-ci-cd-regression.png)
 
 > **Note:** All chip specifications in this demo are illustrative sample
