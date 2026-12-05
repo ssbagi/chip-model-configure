@@ -93,6 +93,55 @@ workflows for processor, peripheral, and system integration.
 
 ![Synopsys Virtualizer CI/CD regression features](docs/images/synopsys-virtualizer-ci-cd-regression.png)
 
+## Example: Mirabilis VisualSim Architect
+
+Mirabilis VisualSim Architect is another example of a graphical modeling
+environment for assembling and analyzing complete systems. Released models
+can be treated as reusable building blocks that are added to a platform,
+configured with their parameters, and connected to other blocks through simple
+interfaces.
+
+- **Plug-and-play model use:** Once a model is released and packaged, it can
+  be opened in an application or model library and reused without rebuilding
+  the implementation for every chip.
+- **Easy block connection:** Parameterized blocks, graphical schematics, and
+  modeled interfaces make it easier to connect processors, memory, PCIe,
+  traffic sources, analysis outputs, and custom components.
+- **Reusable chip platforms:** The same modeling approach can be used to create
+  a reusable base chip and then add or replace blocks for 20 to 30 or more
+  variants with controlled differences.
+- **Model construction:** Models can be developed from conceptual block
+  diagrams and moved through abstraction levels, from statistical and
+  transaction-level behavior to cycle-accurate or detailed implementation.
+- **Trade-off analysis:** Designers can vary parameters, stimulate the system,
+  and compare performance, power, and functional behavior across proposed
+  architectures.
+
+![Mirabilis VisualSim PCIe system example](docs/images/mirabilis-pcie-system.png)
+
+![Mirabilis VisualSim multi-lane architecture](docs/images/mirabilis-multi-lane-architecture.png)
+
+![Mirabilis VisualSim modeling and analysis](docs/images/mirabilis-modeling-and-analysis.png)
+
+![Mirabilis VisualSim model-building approach](docs/images/mirabilis-model-building.png)
+
+### Reuse in Mirabilis VisualSim
+
+The application and library views below illustrate how released models can be
+reused from a shared model collection. This makes the creation of a reusable
+chip platform simpler while preserving consistent interfaces and configurable
+model parameters.
+
+![Mirabilis VisualSim reuse and library workbench](docs/images/mirabilis-reuse-workbench.png)
+
+## Mirabilis Design Philosophy
+
+The following principle summarizes how completed system work can be demonstrated,
+teaching and delivery can be separated, and reusable technical assets can be
+presented as a coherent solution.
+
+![Mirabilis VisualSim design philosophy](docs/images/mirabilis-design-philosophy.png)
+
 > **Note:** All chip specifications in this demo are illustrative sample
 > values. They are not verified specifications for real hardware.
 
