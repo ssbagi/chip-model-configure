@@ -165,6 +165,7 @@ architecture decisions, implementation choices, and final chip outcomes.
 1. ![Platform Architect performance modelling impact 14](docs/images/Platform_Architect_Performance_Modelling_14.png)
 2. ![Platform Architect performance modelling impact 13](docs/images/Platform_Architect_Performance_Modelling_13.png)
 3. ![Platform Architect performance modelling impact 12](docs/images/Platform_Architect_Performance_Modelling_12.png)
+4. ![Platform Architect performance modelling impact 11](docs/images/Platform_Architect_Performance_Modelling_11.png)
 
 ### Workloads and Performance Metrics
 
