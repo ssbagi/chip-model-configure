@@ -71,10 +71,17 @@ engineer do the same.
 > supported escalation paths, and a culture where seeking understanding is
 > encouraged rather than discouraged.
 >
-> Engineering growth should follow a clear and supported progression. After
-> the initial one-to-two-year ramp-up, engineers can move to the next learning
-> phase through regular reviews, practical assignments, wider model exposure,
-> and demonstrated understanding. Additional responsibility should be assigned
+> Engineering growth should follow a clear and supported progression. During
+> the initial one-to-two-year ramp-up, engineers will commonly develop the
+> responsibilities of an execution engineer or enablement engineer. This stage
+> has its own learning curve: engineers may need to read and understand model
+> code, configuration code, scripts, documentation, and examples written by
+> experienced team members because no one can understand every subsystem or
+> implementation detail immediately.
+>
+> Engineers can move to the next learning phase through regular reviews,
+> practical assignments, guided code reading, wider model exposure, and
+> demonstrated understanding. Additional responsibility should be assigned
 > gradually, only after the necessary knowledge, tools, safety boundaries, and
 > mentoring support are available. This next stage should introduce more
 > ownership, independent analysis, documentation, reviews, and limited
