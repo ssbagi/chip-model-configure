@@ -15,6 +15,51 @@ and a short simulated run. The same report is written to a log file.
 > simulator; integration with real SystemC/C++ models and validation tests
 > would be added as those models are delivered.
 
+## Understanding the Work: Ramp-Up and Knowledge Enablement
+
+When engineers join semiconductor organizations, they may begin with limited
+knowledge of a chip architecture, model, parameter, or methodology. It is
+common to receive guidance such as changing a knob or trying a particular
+value before fully understanding the parameter's purpose. A strong learning
+process starts by asking what the parameter represents, how it affects the
+chip or subsystem, which workload or configuration it influences, and what
+result should be expected.
+
+- **Learn the meaning, not only the command:** Engineers should have access to
+  the model description, parameter range, dependencies, interfaces, assumptions,
+  and validation status. Knowing why a setting matters helps teams choose it
+  confidently instead of treating it as a hidden recipe.
+- **Use trusted sources:** Public search, internal documentation, datasheets,
+  product white papers, application notes, model guides, release notes, and
+  technical forums can all support initial ramp-up and independent learning.
+  These resources are primarily for understanding and developing, not as a
+  substitute for formal implementation or verification ownership.
+- **Encourage transparent support:** Some discussions or team environments may
+  make information difficult to obtain or unclear to share. Clear model
+  ownership, documented examples, open enablement material, and office hours
+  help replace information barriers with repeatable learning and collaboration.
+- **Application engineering and methodology knowledge:** Application engineers,
+  enablement teams, execution engineers, and methodology owners need practical
+  knowledge of the tools, models, configurations, and workflows they support.
+  This knowledge is directly relevant to product quality, even when they are
+  not implementing final RTL or physical design.
+- **Rights and responsibility:** Enablement and execution team members have the
+  right to understand the work they are supporting and to ask questions about
+  purpose, behavior, expected metrics, risks, and limitations. Understanding
+  the work improves troubleshooting, communication, and confidence.
+- **Ramp-up through self-learning:** Engineers can read the documentation,
+  run small examples, inspect model parameters, compare baseline and changed
+  configurations, and document what was learned. Curiosity and independent
+  investigation should be encouraged alongside team guidance.
+- **Build a reusable knowledge base:** Teams should preserve parameter
+  explanations, example configurations, common mistakes, model limitations,
+  links to trusted references, and escalation paths. A shared knowledge base
+  makes onboarding easier and avoids repeated dependence on informal guidance.
+
+The goal is not merely to complete a task, but to understand it well enough to
+explain the assumptions, evaluate the result, reproduce it, and help another
+engineer do the same.
+
 ## Commercial Tooling Considerations
 
 For larger, production chip programs, companies may evaluate commercial
