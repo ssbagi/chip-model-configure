@@ -156,7 +156,7 @@ model parameters.
 
 ![Mirabilis VisualSim reuse and library workbench](docs/images/mirabilis-reuse-workbench.png)
 
-## Mirabilis Design Philosophy
+## Pre-Silicon Modelling and Chip Design Philosophy
 
 The following principle summarizes how completed system work can be demonstrated,
 teaching and delivery can be separated, and reusable technical assets can be
