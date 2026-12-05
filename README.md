@@ -25,6 +25,11 @@ reusable models or IP, centralized configuration and override management,
 and simulation, regression, and CI/CD integrations. Such capabilities can
 make settings easier to discover and maintain as the number of chip variants
 grows, compared with managing overrides manually across many source files.
+With appropriate licensing and project setup, multiple engineers may also
+work concurrently on the same chip program from different views, such as
+architecture, subsystem configuration, and verification, while sharing
+consistent models and configuration data. The available views and
+collaboration workflows vary by product and license.
 
 Intel Quartus and AMD Vivado are examples of integrated FPGA design suites;
 they serve a different, though related, design workflow and are not direct
