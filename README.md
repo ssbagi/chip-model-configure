@@ -70,6 +70,22 @@ engineer do the same.
 > organizations should provide accurate references, clear model ownership,
 > supported escalation paths, and a culture where seeking understanding is
 > encouraged rather than discouraged.
+>
+> Engineering growth should follow a clear and supported progression. After
+> the initial one-to-two-year ramp-up, engineers can move to the next learning
+> phase through regular reviews, practical assignments, wider model exposure,
+> and demonstrated understanding. Additional responsibility should be assigned
+> gradually, only after the necessary knowledge, tools, safety boundaries, and
+> mentoring support are available. This next stage should introduce more
+> ownership, independent analysis, documentation, reviews, and limited
+> customer or stakeholder interaction as appropriate.
+>
+> Mentoring should remain continuous at every stage. Managers and senior
+> engineers should set achievable expectations, explain the purpose and impact
+> of the work, provide examples and feedback, make learning resources available,
+> and create regular check-ins for progress, challenges, and career growth.
+> Independent learning is encouraged, but it should complement, not replace,
+> responsible guidance from experienced team members.
 
 ## Commercial Tooling Considerations
 
