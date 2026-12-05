@@ -23,9 +23,7 @@ vendor and license.
 
 - **Open-source alternative:** Companies may also evaluate gem5, an open-source
   system architecture and full-system simulator, for processor and system
-  modeling. gem5 may be combined with custom or in-house infrastructure when
-  commercial platform features, GUI workflows, or vendor support are not
-  required.
+  modeling.
 - **Example vendors:** Synopsys (Virtualizer), Cadence, Siemens EDA, and
   Mirabilis Design.
 - **Graphical workflows:** Tools may provide graphical platform assembly,
@@ -61,6 +59,26 @@ vendor and license.
 
 This repository is a lightweight demonstration framework, not a replacement
 for commercial virtual-platform or EDA tools.
+
+## Example: gem5
+
+gem5 is an open-source system architecture and full-system simulator that can
+support processor, memory, interconnect, and subsystem modeling. Its Python
+configuration scripts can assemble a system from reusable components and
+connect modeled blocks to create different chip and platform variants.
+
+- **Reusable models:** gem5 can use shared processor, cache, memory, device,
+  and interconnect configurations across multiple simulation platforms.
+- **Release and package workflows:** Teams can package released models and
+  supporting configuration scripts for reuse in later chip designs.
+- **Easy platform assembly:** Python-based system descriptions allow models to
+  be selected, parameterized, and connected with consistent interfaces.
+- **Reusable chip base:** A common base configuration can be maintained and
+  extended for 20 to 30 or more chip variants through controlled overrides and
+  feature options.
+- **Community ecosystem:** Existing gem5 resources and in-house infrastructure
+  may provide many modeling capabilities, although integration, GUI assembly,
+  support, and CI/CD workflows generally require project-specific setup.
 
 ## Example: Synopsys Virtualizer
 
