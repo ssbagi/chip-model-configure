@@ -40,6 +40,9 @@ vendor and license.
 - **Model release and integration:** Models can be released with controlled
   versions and package metadata, making updates and integration into chip
   configurations simpler and more consistent.
+- **Application engineering support:** Companies may work with the vendor's
+  application engineers to simplify the development process and arrive at a
+  cleaner, well-integrated solution tailored to their chip program.
 - **Integrated FPGA suites:** Intel Quartus and AMD Vivado are examples of
   integrated FPGA design suites. They serve a related but different design
   workflow and are not direct equivalents to virtual-platform tools.
