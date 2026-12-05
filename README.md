@@ -60,6 +60,17 @@ The goal is not merely to complete a task, but to understand it well enough to
 explain the assumptions, evaluate the result, reproduce it, and help another
 engineer do the same.
 
+> **Caution: learning and knowledge access are professional rights, not
+> weaknesses.** No engineer should face disrespectful treatment, unfair
+> information blocking, or an unsafe environment for asking a technical
+> question. Transparent learning, fair enablement, and respectful knowledge
+> sharing should be a global expectation and a practical mandate across
+> semiconductor teams. Curiosity, questioning, and independent learning help
+> engineers perform, grow, and protect the quality of the work. Team leads and
+> organizations should provide accurate references, clear model ownership,
+> supported escalation paths, and a culture where seeking understanding is
+> encouraged rather than discouraged.
+
 ## Commercial Tooling Considerations
 
 For larger, production chip programs, companies may evaluate commercial
