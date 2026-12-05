@@ -62,6 +62,27 @@ vendor and license.
 This repository is a lightweight demonstration framework, not a replacement
 for commercial virtual-platform or EDA tools.
 
+## Example: Synopsys Virtualizer
+
+[Synopsys Virtualizer](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html)
+is an example of a commercial virtual prototyping platform. It can provide a
+richer development experience through a broad model ecosystem and established
+workflows for processor, peripheral, and system integration.
+
+- **Model library and reuse:** Teams can use available TLM and peripheral
+  models, while preserving and reusing proven models across multiple chip
+  designs.
+- **Custom model integration:** Engineers can build their own C++, SystemC, or
+  other supported models and integrate them into Virtualizer instead of
+  rebuilding a platform independently for every variant.
+- **CI/CD regression:** Virtual platforms can connect to automated regression
+  workflows and tools such as GitLab, Jenkins, Docker, and Kubernetes.
+- **White-paper references:** Review the [Virtualizer overview](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html)
+  and the Synopsys technical resources for model libraries, architecture
+  support, cloud scalability, and CI/CD integration examples.
+
+![Synopsys Virtualizer CI/CD regression features](docs/images/synopsys-virtualizer-ci-cd-regression.png)
+
 > **Note:** All chip specifications in this demo are illustrative sample
 > values. They are not verified specifications for real hardware.
 
