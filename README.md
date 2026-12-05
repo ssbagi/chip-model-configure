@@ -15,28 +15,36 @@ and a short simulated run. The same report is written to a log file.
 > simulator; integration with real SystemC/C++ models and validation tests
 > would be added as those models are delivered.
 
-## Note on commercial tooling
+## Commercial Tooling Considerations
 
 For larger, production chip programs, companies may evaluate commercial
-virtual-platform and EDA tools from vendors such as Synopsys (Virtualizer),
-Cadence, Siemens EDA, and Mirabilis Design. Depending on the product and
-license, these tools may provide graphical platform-assembly workflows,
-reusable models or IP, centralized configuration and override management,
-and simulation, regression, and CI/CD integrations. Such capabilities can
-make settings easier to discover and maintain as the number of chip variants
-grows, compared with managing overrides manually across many source files.
-With appropriate licensing and project setup, multiple engineers may also
-work concurrently on the same chip program from different views, such as
-architecture, subsystem configuration, and verification, while sharing
-consistent models and configuration data. The available views and
-collaboration workflows vary by product and license.
+virtual-platform and EDA tools. Product availability and features vary by
+vendor and license.
 
-Intel Quartus and AMD Vivado are examples of integrated FPGA design suites;
-they serve a different, though related, design workflow and are not direct
-equivalents to virtual-platform configuration tools. Commercial products
-differ in scope and features, so teams should evaluate them against their
-own workflows and requirements. This repository is a lightweight
-demonstration framework, not a replacement for those tools.
+- **Example vendors:** Synopsys (Virtualizer), Cadence, Siemens EDA, and
+  Mirabilis Design.
+- **Graphical workflows:** Tools may provide graphical platform assembly,
+  reusable models or IP, and centralized configuration and override management.
+- **Chip-variant maintenance:** Settings can be easier to discover and maintain
+  as the number of chip variants grows, compared with manual overrides across
+  many source files.
+- **Simulation and automation:** Tools may integrate simulation, regression,
+  and CI/CD workflows for advanced validation and repeatable testing.
+- **Parallel team collaboration:** With appropriate licensing and project
+  setup, multiple engineers may work concurrently on the same chip program
+  from different views, such as architecture, subsystem configuration, and
+  verification.
+- **Shared consistency:** Teams can work from shared models and configuration
+  data, while the available views and collaboration workflows vary by product
+  and license.
+- **Integrated FPGA suites:** Intel Quartus and AMD Vivado are examples of
+  integrated FPGA design suites. They serve a related but different design
+  workflow and are not direct equivalents to virtual-platform tools.
+- **Tool evaluation:** Commercial products differ in scope and features, so
+  teams should evaluate them against their own workflows and requirements.
+
+This repository is a lightweight demonstration framework, not a replacement
+for commercial virtual-platform or EDA tools.
 
 > **Note:** All chip specifications in this demo are illustrative sample
 > values. They are not verified specifications for real hardware.
