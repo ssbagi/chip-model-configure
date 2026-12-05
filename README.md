@@ -28,6 +28,11 @@ vendor and license.
 - **Chip-variant maintenance:** Settings can be easier to discover and maintain
   as the number of chip variants grows, compared with manual overrides across
   many source files.
+- **Scale and reuse:** A commercial platform approach can help teams maintain
+  20 to 30 or more chip variants while reusing shared subsystems, models, and
+  proven configurations. Differences can be managed as controlled overrides
+  instead of duplicating and independently maintaining many chip-specific
+  source trees.
 - **Simulation and automation:** Tools may integrate simulation, regression,
   and CI/CD workflows for advanced validation and repeatable testing.
 - **Parallel team collaboration:** With appropriate licensing and project
