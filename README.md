@@ -77,9 +77,15 @@ workflows for processor, peripheral, and system integration.
   rebuilding a platform independently for every variant.
 - **CI/CD regression:** Virtual platforms can connect to automated regression
   workflows and tools such as GitLab, Jenkins, Docker, and Kubernetes.
-- **White-paper references:** Review the [Virtualizer overview and native execution](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html#virtualnativeexecution)
-  and the Synopsys technical resources for model libraries, architecture
-  support, cloud scalability, and CI/CD integration examples.
+- **Additional resources:** Use the following Synopsys resources for
+  documentation, webinars, model libraries, product information, and technical
+  guidance:
+  - [Virtual prototyping overview](https://www.synopsys.com/verification/virtual-prototyping.html)
+  - [Virtualizer overview and native execution](https://www.synopsys.com/verification/virtual-prototyping/virtualizer.html#virtualnativeexecution)
+  - [Virtualizer model library](https://www.synopsys.com/verification/virtual-prototyping/virtualizer-models.html)
+  - [Virtualizer datasheet](https://www.synopsys.com/content/dam/synopsys/gated-assets/verification/virtualizer_ds.pdf)
+  - [Platform Architect overview](https://www.synopsys.com/verification/virtual-prototyping/platform-architect.html)
+  - [Platform Architect model library](https://www.synopsys.com/verification/virtual-prototyping/platform-architect-models.html)
 
 ![Synopsys Virtualizer CI/CD regression features](docs/images/synopsys-virtualizer-ci-cd-regression.png)
 
