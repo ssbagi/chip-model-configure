@@ -108,7 +108,7 @@ workflows for processor, peripheral, and system integration.
   - [Virtualizer datasheet](https://www.synopsys.com/content/dam/synopsys/gated-assets/verification/virtualizer_ds.pdf)
   - [Platform Architect overview](https://www.synopsys.com/verification/virtual-prototyping/platform-architect.html)
   - [Platform Architect model library](https://www.synopsys.com/verification/virtual-prototyping/platform-architect-models.html)
-  - [Performance modeling reference PDF: Synopsys Platform Architect](docs/pdfs/Performance_Modelling_Synopsys_Platform_Architect.pdf)
+  - [Performance modeling reference PDF: Synopsys Platform Architect](./Performance%20Modelling%20Synopsys%20Tool.pdf)
 
 ![Synopsys Virtualizer TLM model library and ecosystem](docs/images/synopsys-virtualizer-model-library.png)
 
