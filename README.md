@@ -173,6 +173,48 @@ approach consistently as part of model learning and development, with enough
 documentation for teams to reuse, configure, validate, and integrate models
 with less ambiguity.
 
+- **Consistent model identity:** A model description should identify the
+  model name, owner, supported architecture, release or version, source location,
+  and compatibility constraints. This gives users a clear starting point and
+  reduces uncertainty when selecting a model for a chip configuration.
+- **Complete block overview:** The documentation should explain what the block
+  represents, its role in the system, its expected inputs and outputs, and
+  which real or abstract hardware behavior it models.
+- **Parameter guidance:** Every configurable parameter should include a plain-
+  language description, valid range or allowed values, default value, units,
+  and the effect of changing it. Parameter information should distinguish
+  required setup values from optional tuning values.
+- **Interfaces and connections:** Users should be able to identify the ports,
+  buses, data structures, clocks, control signals, and dependencies needed to
+  connect the model to processors, memory, interconnects, devices, and analysis
+  components.
+- **Behavior and operation:** The description should explain normal operation,
+  startup and shutdown behavior, timing, flow control, priority rules, error
+  handling, and the transactions or messages exchanged with neighboring models.
+- **Configuration examples:** Practical examples should show a baseline
+  configuration, an integration example, common parameter combinations, and
+  any required prerequisite blocks or global settings.
+- **Validation and use limits:** The documentation should state the model's
+  validation status, intended abstraction level, supported use cases, known
+  limitations, and differences from final silicon or a higher-fidelity model.
+- **Reusable delivery:** A release should include the model, a readable
+  description, configuration templates, example systems, test cases, and
+  release notes. Teams can then assemble, repeat, and extend model usage across
+  multiple chips without recreating documentation or integration knowledge.
+- **Enablement and learning:** Good descriptions help model owners, design
+  engineers, verification engineers, execution teams, and application engineers
+  learn a model in a consistent way. They also support training, peer review,
+  troubleshooting, and controlled knowledge transfer between teams.
+- **Maintenance and ownership:** Each model should have a named maintenance
+  owner and a documented update process. Changes to parameters, interfaces,
+  behavior, or release compatibility should be reflected in the description
+  before the model is reused in another program.
+
+The following examples show parameter editors, block documentation, interfaces,
+bus and memory configurations, and PCIe model information. Together they
+demonstrate the detail that can make a reusable model easier to find,
+understand, configure, validate, and integrate.
+
 1. ![Mirabilis Architect model description 1](docs/images/Mirabilis_Architect_Model_Description_1.png)
 2. ![Mirabilis Architect model description 2](docs/images/Mirabilis_Architect_Model_Description_2.png)
 3. ![Mirabilis Architect model description 3](docs/images/Mirabilis_Architect_Model_Description_3.png)
