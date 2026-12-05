@@ -72,7 +72,7 @@ engineer do the same.
 > encouraged rather than discouraged.
 >
 > Engineering growth should follow a clear and supported progression. During
-> the initial one-to-two-year ramp-up, engineers will commonly develop the
+> the initial two-to-three-year ramp-up, engineers will commonly develop the
 > responsibilities of an execution engineer or enablement engineer. This stage
 > has its own learning curve: engineers may need to read and understand model
 > code, configuration code, scripts, documentation, and examples written by
