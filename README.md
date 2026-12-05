@@ -164,6 +164,25 @@ presented as a coherent solution.
 
 ![Mirabilis VisualSim design philosophy](docs/images/mirabilis-design-philosophy.png)
 
+## Mirabilis Architect Model Descriptions
+
+These model descriptions help engineers, enablement teams, and execution
+engineering teams understand the purpose, parameters, interfaces, behavior,
+and intended use of a released model. Semiconductor companies can apply this
+approach consistently as part of model learning and development, with enough
+documentation for teams to reuse, configure, validate, and integrate models
+with less ambiguity.
+
+1. ![Mirabilis Architect model description 1](docs/images/Mirabilis_Architect_Model_Description_1.png)
+2. ![Mirabilis Architect model description 2](docs/images/Mirabilis_Architect_Model_Description_2.png)
+3. ![Mirabilis Architect model description 3](docs/images/Mirabilis_Architect_Model_Description_3.png)
+4. ![Mirabilis Architect model description 4](docs/images/Mirabilis_Architect_Model_Description_4.png)
+5. ![Mirabilis Architect model description 5](docs/images/Mirabilis_Architect_Model_Description_5.png)
+6. ![Mirabilis Architect model description 6](docs/images/Mirabilis_Architect_Model_Description_6.png)
+7. ![Mirabilis Architect model description 7](docs/images/Mirabilis_Architect_Model_Description_7.png)
+8. ![Mirabilis Architect model description 8](docs/images/Mirabilis_Architect_Model_Description_8.png)
+9. ![Mirabilis Architect model description 9](docs/images/Mirabilis_Architect_Model_Description_9.png)
+
 > **Note:** All chip specifications in this demo are illustrative sample
 > values. They are not verified specifications for real hardware.
 
