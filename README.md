@@ -1,19 +1,58 @@
 # Chip Subsystem Configuration Simulator
 
-This is a small C++17 project that keeps multiple chip variants and their
-subsystem configuration profiles together in one source tree. It prints a
-runtime status snapshot, detailed hardware profiles for CHIP1 through CHIP12,
-and a short simulated run. The same report is written to a log file.
+This is a small C++17 demonstration project that keeps multiple example chip
+variants and their subsystem configuration profiles together in one source
+tree. It prints a runtime status snapshot, detailed hardware profiles for
+CHIP1 through CHIP12, and a short simulated run. The same report is written to
+a log file. For a real chip program, the recommended starting point is a
+separate configuration repository for each chip; see
+[Recommended repository approach](#recommended-repository-approach).
 
 > **Framework intent:** This project is intended to provide a shared
 > configuration and validation framework for generic SystemC or C++ chip
 > subsystem models. Model owners can supply and maintain their models, while
-> chip-specific profiles in this repository configure and exercise those
-> models across multiple chip variants. The goal is to support early
+> chip-specific profiles configure and exercise those models. This repository
+> demonstrates multiple variants together for convenience; production chip
+> programs should normally keep each chip's configuration in its own
+> repository. The goal is to support early
 > configuration, tuning, and validation before the final chip implementation
 > is available. This repository currently contains a demo configuration
 > simulator; integration with real SystemC/C++ models and validation tests
 > would be added as those models are delivered.
+
+## Recommended repository approach
+
+The simulator in this repository puts twelve illustrative chip profiles in a
+single project so they can be compared in one demo. In a larger program,
+changing configurations for several chips in the same repository can make
+ownership, reviews, releases, and the impact of a change harder to follow.
+Prefer one configuration repository per chip, with all of that chip's
+subsystem settings, validation assets, and documentation together.
+
+This separation makes each chip's baseline, history, approvals, and release
+version explicit. It also limits accidental changes to unrelated chips and
+makes it easier for a team to understand which configuration it owns. A
+chip-specific repository is not a reason to copy shared models independently:
+keep common models or templates in a shared, versioned location and record the
+exact version each chip uses. Update that version deliberately and validate
+each affected chip.
+
+### Getting started with a chip-specific repository
+
+1. Create a repository for one chip and give it a clear chip name and owner.
+2. Add that chip's baseline configuration, subsystem dependencies, model and
+   tool versions, and the assumptions or limitations behind its settings.
+3. Keep the validation tests, representative workloads, and instructions to
+   reproduce results alongside the configuration.
+4. Require configuration changes to include their rationale and validation
+   results in review. Tag or release known-good baselines so they can be
+   reproduced.
+5. When a shared model or template changes, update its pinned version in each
+   affected chip repository and review the resulting validation separately.
+
+This demo continues to show how multiple profiles can be represented in one
+tree; its layout is not a requirement for organizing production chip
+configurations.
 
 ## Understanding the Work: Ramp-Up and Knowledge Enablement
 
@@ -404,11 +443,12 @@ understand, configure, validate, and integrate.
 └-- README.md
 ```
 
-Each subsystem or hardware block has its own source file. Chip variants that
-share settings use combined conditions (for example,
-`CHIP1 || CHIP4 || CHIP8`) in those files. This keeps the variants in one
-project and helps avoid maintaining separate repositories with diverging
-overrides.
+In this demo, each subsystem or hardware block has its own source file, and
+variants that share settings use combined conditions (for example,
+`CHIP1 || CHIP4 || CHIP8`). This demonstrates multi-chip reporting in one
+project. For production work, use one chip-specific repository rather than
+extending these cross-chip conditions; share common models through explicitly
+versioned dependencies.
 
 ## Build and run
 
@@ -655,7 +695,7 @@ The report prints each chip name separately.
 - `Makefile` compiles `main.cpp` and all subsystem `.cpp` files into one
   executable.
 
-## Adding or changing a chip profile
+## Adding or changing a chip profile in this demo
 
 1. Decide which existing profile group the chip should share, or define a new
    profile.
@@ -675,3 +715,7 @@ The report prints each chip name separately.
 
 Unknown chip names currently return a subsystem-specific "no configuration
 found" message.
+
+For a production chip, make the change in that chip's own repository instead.
+Update its configuration, record any shared-model version changes, and run
+that repository's validation suite before accepting or releasing the change.
