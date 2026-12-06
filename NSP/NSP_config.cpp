@@ -14,13 +14,13 @@ std::string nspConfiguration(const std::string& chipName) {
         inferenceOptions = "  Sparsity acceleration: disabled\n"
                            "  Concurrent inference queues: 1\n"
                            "  Model signature check: enabled\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         inferenceOptions = "  Sparsity acceleration: disabled\n"
                            "  Concurrent inference queues: 1\n"
                            "  Model signature check: enabled\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "NSP:\n"
                "  Compute: 4 TOPS\n"
                "  Data width: INT8\n"

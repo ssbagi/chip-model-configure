@@ -14,13 +14,13 @@ std::string cameraConfiguration(const std::string& chipName) {
         captureOptions = "  HDR capture: power-saving\n"
                          "  Autofocus: contrast-detection\n"
                          "  Privacy indicator: enabled\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         captureOptions = "  HDR capture: enabled\n"
                          "  Autofocus: contrast-detection\n"
                          "  Privacy indicator: enabled\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "Camera:\n"
                "  Sensor: 12 MP\n"
                "  Maximum frame rate: 30 FPS\n"

@@ -1,7 +1,7 @@
 #include "../subsystem_configs.hpp"
 
 std::string pcieConfiguration(const std::string& chipName) {
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "PCIE:\n"
                "  Link generation: PCIe 3.0\n"
                "  Link width: x4\n"

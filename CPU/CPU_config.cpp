@@ -14,13 +14,13 @@ std::string cpuConfiguration(const std::string& chipName) {
         tuningOptions = "  Turbo boost: disabled\n"
                         "  Virtualization: enabled\n"
                         "  Thermal policy: quiet\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         tuningOptions = "  Turbo boost: adaptive\n"
                         "  Virtualization: disabled\n"
                         "  Thermal policy: balanced\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "CPU:\n"
                "  Architecture: ARMv8-A\n"
                "  Data width: 64-bit\n"

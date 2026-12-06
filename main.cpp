@@ -87,6 +87,10 @@ std::string chipNameForId(int chipId) {
 }
 
 bool isSupportedChip(const std::string& chipName) {
+    if (chipName == "CHIP100") {
+        return true;
+    }
+
     for (int chipId = 1; chipId <= 12; ++chipId) {
         if (chipName == chipNameForId(chipId)) {
             return true;
@@ -137,14 +141,14 @@ bool createUniqueLogPath(std::string& logPath, std::string& errorMessage) {
 
 int main(int argc, char* argv[]) {
     if (argc > 2) {
-        std::cerr << "Usage: chip_simulator [CHIP1..CHIP12]\n";
+        std::cerr << "Usage: chip_simulator [CHIP1..CHIP12|CHIP100]\n";
         return 1;
     }
 
     const std::string selectedChip = argc == 2 ? argv[1] : "";
     if (!selectedChip.empty() && !isSupportedChip(selectedChip)) {
         std::cerr << "Unsupported chip profile: " << selectedChip
-                  << ". Choose CHIP1 through CHIP12.\n";
+                  << ". Choose CHIP1 through CHIP12 or CHIP100.\n";
         return 1;
     }
 
@@ -194,6 +198,7 @@ int main(int argc, char* argv[]) {
         for (int chipId = 1; chipId <= 12; ++chipId) {
             printChipConfiguration(chipNameForId(chipId), log);
         }
+        printChipConfiguration("CHIP100", log);
     } else {
         printLine(log, "Selected profile: " + selectedChip);
         printChipConfiguration(selectedChip, log);

@@ -14,13 +14,13 @@ std::string audioConfiguration(const std::string& chipName) {
         audioOptions = "  Echo cancellation: enabled\n"
                        "  Beamforming: disabled\n"
                        "  Audio routing: low-power stereo\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         audioOptions = "  Echo cancellation: enabled\n"
                        "  Beamforming: disabled\n"
                        "  Audio routing: standard stereo\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "Audio:\n"
                "  Channels: 2 input / 2 output\n"
                "  Sample format: 24-bit PCM\n"

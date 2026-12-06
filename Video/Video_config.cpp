@@ -14,13 +14,13 @@ std::string videoConfiguration(const std::string& chipName) {
         pipelineOptions = "  HDR processing: disabled\n"
                           "  Parallel streams: 1\n"
                           "  Protected playback: enabled\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         pipelineOptions = "  HDR processing: disabled\n"
                           "  Parallel streams: 1\n"
                           "  Protected playback: disabled\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "Video:\n"
                "  Data path width: 64-bit\n"
                "  Codecs: H.264 encode/decode\n"

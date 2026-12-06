@@ -3,10 +3,15 @@
 This is a small C++17 demonstration project that keeps multiple example chip
 variants and their subsystem configuration profiles together in one source
 tree. It prints a runtime status snapshot, detailed hardware profiles for
-CHIP1 through CHIP12, and a short simulated run. The same report is written to
-a log file. For a real chip program, the recommended starting point is a
-separate configuration repository for each chip; see
+CHIP1 through CHIP12 plus CHIP100 using the CHIP1 baseline profile, and a short
+simulated run. The same report is written to a log file. For a real chip
+program, the recommended starting point is a separate configuration repository
+for each chip; see
 [Recommended repository approach](#recommended-repository-approach).
+
+## Video walkthrough
+
+[Watch the project walkthrough](https://drive.google.com/file/d/14qChAybgUHdF-2nlR6GAMLH16pwaHzhI/view?usp=sharing).
 
 > **Framework intent:** This project is intended to provide a shared
 > configuration and validation framework for generic SystemC or C++ chip
@@ -456,7 +461,7 @@ Requirements: a C++17 compiler and `make`.
 
 ```sh
 make          # Build build/chip_simulator
-make run      # Build if needed, then report all twelve chip profiles
+make run      # Build if needed, then report all thirteen chip profiles
 make run CHIP=CHIP4  # Report only CHIP4
 make clean    # Remove the generated binary
 ```
@@ -467,9 +472,10 @@ You can also select a profile by running the executable directly:
 ./build/chip_simulator CHIP4
 ```
 
-Only `CHIP1` through `CHIP12` are accepted. If no chip is selected, all twelve
-profiles are included in the report. The runtime status snapshot and simulation
-trace are still printed in either mode.
+`CHIP1` through `CHIP12` and `CHIP100` are accepted. CHIP100 uses the same
+subsystem configuration as CHIP1. If no chip is selected, all thirteen profiles
+are included in the report. The runtime status snapshot and simulation trace
+are still printed in either mode.
 
 The Makefile uses `c++` by default, with `-std=c++17 -Wall -Wextra -pedantic`.
 You can override the compiler or flags, for example:
@@ -490,7 +496,7 @@ The generated report contains:
 
 1. A runtime status snapshot for CPU, DDR, Camera, Video, GPU, PCIE, NSP,
    Audio, and DSP.
-2. Detailed subsystem settings for all twelve chip profiles, including
+2. Detailed subsystem settings for all thirteen chip profiles, including
    dependencies and feature/tuning options.
 3. Three simulation cycles showing whether each subsystem operates normally,
    runs with load protection, processes at high load, or is skipped.
@@ -689,9 +695,9 @@ The report prints each chip name separately.
   controller and PCI Express link profiles.
 - `subsystem_configs.hpp` declares the configuration functions shared by the
   entry point and subsystem sources.
-- Each `<Subsystem>/<Subsystem>_config.cpp` contains the CHIP1-CHIP12
-  conditional profiles and returns the formatted configuration text for that
-  subsystem.
+- Each `<Subsystem>/<Subsystem>_config.cpp` contains the CHIP1-CHIP12 profiles
+  and the CHIP100 profile, which uses the CHIP1 baseline, and returns the
+  formatted configuration text for that subsystem.
 - `Makefile` compiles `main.cpp` and all subsystem `.cpp` files into one
   executable.
 

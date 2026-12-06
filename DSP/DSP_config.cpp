@@ -14,13 +14,13 @@ std::string dspConfiguration(const std::string& chipName) {
         processingOptions = "  Instruction extensions: saturating math\n"
                             "  DMA channels: 2\n"
                             "  Real-time priority: power-saving\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         processingOptions = "  Instruction extensions: vector\n"
                             "  DMA channels: 2\n"
                             "  Real-time priority: normal\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "DSP:\n"
                "  Data width: 32-bit fixed-point / 32-bit floating-point\n"
                "  Maximum frequency: 600 MHz\n"

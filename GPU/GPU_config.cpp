@@ -14,13 +14,13 @@ std::string gpuConfiguration(const std::string& chipName) {
         renderingOptions = "  Async compute queues: 1\n"
                            "  Preemption: coarse-grained\n"
                            "  Thermal throttling: power-saving\n";
-    } else if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    } else if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         renderingOptions = "  Async compute queues: 1\n"
                            "  Preemption: coarse-grained\n"
                            "  Thermal throttling: standard\n";
     }
 
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "GPU:\n"
                "  Shader cores: 256\n"
                "  Arithmetic width: 32-bit FP / 16-bit FP\n"

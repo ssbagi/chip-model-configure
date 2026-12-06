@@ -1,7 +1,7 @@
 #include "../subsystem_configs.hpp"
 
 std::string ddrConfiguration(const std::string& chipName) {
-    if (chipName == "CHIP1" || chipName == "CHIP4" || chipName == "CHIP8") {
+    if (chipName == "CHIP1" || chipName == "CHIP100" || chipName == "CHIP4" || chipName == "CHIP8") {
         return "DDR:\n"
                "  Memory type: LPDDR4X\n"
                "  Data bus width: 64-bit (4 x 16-bit channels)\n"
